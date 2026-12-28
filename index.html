@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="Link Master - أدوات روابط Google Drive وتحويل روابط الصور إلى BBCode">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Link Master</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#eef4ff;--muted:#9aabc4;--accent:#6d8cff;--line:#293952;--good:#36c995}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c2b4b 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+.wrap{max-width:900px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;gap:13px;margin:12px 0 24px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#7894ff,#7657d9);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 30px #4c64c755}.top h1{font-size:25px;margin:0}.top p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;background:#0d1728;border:1px solid var(--line);padding:6px;border-radius:15px;margin-bottom:18px}.tab{flex:1;border:0;border-radius:10px;padding:12px 8px;background:transparent;color:var(--muted);font:inherit;font-weight:700;cursor:pointer}.tab.active{background:var(--panel2);color:white;box-shadow:inset 0 0 0 1px #344866}
+.card{background:linear-gradient(180deg,#152239,#111b2c);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0002}.card h2{font-size:18px;margin:0 0 7px}.hint{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 15px}
+textarea,input{width:100%;background:#0a1424;color:var(--text);border:1px solid #30425f;border-radius:12px;padding:13px 14px;font:14px/1.7 ui-monospace,Consolas,monospace;outline:none}textarea{min-height:110px;resize:vertical}textarea:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #6d8cff22}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid #3a4e70;background:#233451;color:white;border-radius:11px;padding:10px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(135deg,#6688ff,#765bd9);border:0}.btn:active{transform:translateY(1px)}.btn.small{padding:7px 11px;font-size:12px}
+.result{margin-top:16px;display:grid;gap:10px}.out{background:#0b1525;border:1px solid var(--line);border-radius:12px;padding:12px}.outhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}.outhead strong{font-size:13px}.out code{display:block;direction:ltr;text-align:left;overflow-wrap:anywhere;color:#cbd9ff;font-size:12px;line-height:1.7}.note{border-right:3px solid #d6a64f;background:#392e1b66;color:#e8d5ad;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.7;margin-top:13px}
+.hidden{display:none!important}.status{min-height:22px;color:var(--good);font-size:13px;margin-top:8px}.footer{text-align:center;color:#71829d;font-size:12px;margin-top:22px}
+@media(min-width:650px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .out{min-width:0}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="logo">↗</div><div><h1>Link Master</h1><p>أدواتك السريعة للروابط — بدون حساب</p></div></header>
+<nav class="tabs"><button class="tab active" data-tab="drive">Google Drive</button><button class="tab" data-tab="bbcode">الصور إلى BBCode</button></nav>
+<section id="drive"><div class="card"><h2>تحويل روابط Google Drive</h2><p class="hint">الصق رابط المشاركة الأصلي. البرنامج يستخرج معرّف الملف ويولّد صيغتي التحميل.</p>
+<textarea id="driveInput" dir="ltr" placeholder="https://drive.google.com/file/d/FILE_ID/view"></textarea>
+<div class="actions"><button class="btn primary" id="convertDrive">تحويل الروابط</button><button class="btn" id="clearDrive">مسح</button></div>
+<div id="driveResults" class="result hidden"><div class="out"><div class="outhead"><strong>الرابط الأساسي — usercontent</strong><button class="btn small" data-copy="primary">نسخ</button></div><code id="primary"></code></div>
+<div class="out"><div class="outhead"><strong>الرابط الثانوي — uc</strong><button class="btn small" data-copy="secondary">نسخ</button></div><code id="secondary"></code></div><div class="actions"><button class="btn primary" id="copyBoth">نسخ الرابطين</button></div></div>
+<div id="driveStatus" class="status" role="status"></div><div class="note">تنبيه: confirm=t قيمة شائعة في بعض روابط التحميل، لكنها ليست رمزاً مضموناً لكل الملفات. قد يطلب Google Drive تأكيداً إضافياً أو تسجيل الدخول أو يمنع التحميل حسب صلاحيات الملف وحجمه.</div></div></section>
+<section id="bbcode" class="hidden"><div class="card"><h2>تحويل روابط الصور إلى BBCode</h2><p class="hint">الصق رابطاً واحداً أو عدة روابط — كل رابط في سطر منفصل. سيتم وضع كل رابط داخل وسم [img].</p>
+<textarea id="imageInput" dir="ltr" placeholder="https://example.com/photo.jpg&#10;https://example.com/animation.gif"></textarea>
+<div class="actions"><button class="btn primary" id="convertImages">تحويل إلى BBCode</button><button class="btn" id="clearImages">مسح</button></div>
+<div id="bbResults" class="result hidden"><div class="out"><div class="outhead"><strong>النتيجة</strong><button class="btn small" id="copyBB">نسخ النتيجة</button></div><textarea id="bbOutput" dir="ltr" readonly style="min-height:150px"></textarea></div></div>
+<div id="bbStatus" class="status" role="status"></div><div class="note">يفضل استخدام رابط الصورة المباشر الذي ينتهي بامتداد صورة أو يعرض ملف الصورة مباشرة. الروابط التي تفتح صفحة وسيطة قد لا تظهر داخل BBCode.</div></div></section>
+<div class="footer">Link Master · يعمل محلياً داخل متصفحك</div></div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('drive').classList.toggle('hidden',b.dataset.tab!=='drive');$('bbcode').classList.toggle('hidden',b.dataset.tab!=='bbcode')}));
+function getDriveId(raw){const s=raw.trim();let m=s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||s.match(/[?&]id=([a-zA-Z0-9_-]+)/)||s.match(/\/d\/([a-zA-Z0-9_-]+)/);if(m)return m[1];if(/^[a-zA-Z0-9_-]{10,}$/.test(s))return s;return null}
+$('convertDrive').onclick=()=>{const id=getDriveId($('driveInput').value);if(!id){$('driveStatus').textContent='لم أستطع استخراج معرّف الملف. تأكد من لصق رابط Google Drive صحيح.';$('driveResults').classList.add('hidden');return}const p=`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`;const s=`https://drive.google.com/uc?export=download&id=${id}`;$('primary').textContent=p;$('secondary').textContent=s;$('driveResults').classList.remove('hidden');$('driveStatus').textContent='تم إنشاء الرابطين. تذكّر أن نجاح التحميل يعتمد على صلاحيات الملف واستجابة Google Drive.'};
+$('clearDrive').onclick=()=>{$('driveInput').value='';$('driveResults').classList.add('hidden');$('driveStatus').textContent=''};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText($(b.dataset.copy).textContent,'تم نسخ الرابط'));$('copyBoth').onclick=()=>copyText($('primary').textContent+'\n'+$('secondary').textContent,'تم نسخ الرابطين');
+$('convertImages').onclick=()=>{const links=$('imageInput').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);const valid=links.filter(x=>/^https?:\/\/\S+$/i.test(x));if(!valid.length){$('bbStatus').textContent='الصق رابط صورة صحيحاً يبدأ بـ http:// أو https://.';$('bbResults').classList.add('hidden');return}$('bbOutput').value=valid.map(x=>`[img]${x}[/img]`).join('\n');$('bbResults').classList.remove('hidden');$('bbStatus').textContent=`تم تحويل ${valid.length} رابط${valid.length===1?'':'اً'}${valid.length<links.length?'، وتم تجاهل '+(links.length-valid.length)+' سطر غير صالح':''}.`};
+$('clearImages').onclick=()=>{$('imageInput').value='';$('bbOutput').value='';$('bbResults').classList.add('hidden');$('bbStatus').textContent=''};$('copyBB').onclick=()=>copyText($('bbOutput').value,'تم نسخ BBCode');
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);$('driveStatus').textContent=msg;$('bbStatus').textContent=msg}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();$('driveStatus').textContent=msg;$('bbStatus').textContent=msg}}
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
